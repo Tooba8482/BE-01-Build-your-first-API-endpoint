@@ -30,8 +30,20 @@ function resetAll(){
 
 //app.use('/docs', swaggerUi.serve, swaggerUi.setup(openapi));
 
+//app.get('/', (req, res) => {
+//  res.send('Hello World!');
+//});
+
 app.get('/', (req, res) => {
-  res.send('Hello World!');
+  res.json({
+    name: 'Tasks API',
+    version: '1.0',
+    endpoints: ['/tasks', '/status', '/resetAll'],
+  });
+});
+
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok' });
 });
 
 
