@@ -15,10 +15,10 @@ const port = 3000;
 app.use(express.json());
 
 const tasks_todo = [
-    {'id':1, 'work' : 'buy groceries', 'status' : 'completed'},
-    {'id':2, 'work' : 'cleanup kitchen', 'status' : 'in progress'},
-    {'id':3, 'work' : 'fix balcony light', 'status' : 'pending'},
-    {'id':4, 'work' : 'visit grandma', 'status' : 'completed'},
+    {'id':1, 'work' : 'buy groceries', 'done' : 'true'},
+    {'id':2, 'work' : 'cleanup kitchen', 'done' : 'false'},
+    {'id':3, 'work' : 'fix balcony light', 'done' : 'false'},
+    {'id':4, 'work' : 'visit grandma', 'done' : 'true'},
 ];
 
 const tasks = tasks_todo.map((task) => ({...task} ))
@@ -44,6 +44,26 @@ app.get('/', (req, res) => {
 
 app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
+});
+
+//get all tasks
+app.get('/tasks', (req, res) => {
+    let results = tasks;
+
+    res.json(results);
+});
+
+
+//get task by id
+app.get('/tasks/:id', (req, res) => {
+  const id = Number(req.params.id);
+  const task = tasks.find((t) => t.id === id);
+
+  if (!task) {
+    return res.status(404).json({ error: `Task ${id} not found` });
+  }
+
+  res.json(task);
 });
 
 
